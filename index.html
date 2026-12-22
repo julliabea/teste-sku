@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste SKU Jullia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fa);--top:light-dark(#4fb3e8,#14507a);--card:light-dark(#fff,#0f2136);--line:light-dark(#b9cbdc,#38506a);--hot:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px;margin-bottom:12px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+</style></head><body>
+<style>
+.top{background:var(--top)}.top .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:center}
+.top p{font-size:17px;max-width:46ch}
+.ad{background:var(--card);border-radius:14px;padding:22px}
+.ad dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0}.ad dt{font-weight:600}.ad dd{margin:0;overflow-wrap:anywhere}
+label{font-weight:600;display:block;margin-bottom:6px}
+input{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+#go{background:var(--hot);border-color:var(--hot);color:#10223a}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ad small{font-size:13px}#msg{min-height:3em;margin:12px 0 0}
+</style>
+<header class="band top"><div class="in">
+<div><h1>Corrigir o SKU sem trocar o anúncio</h1>
+<p>Aplicativo pessoal de teste. Corrige o SKU de um anúncio pela API e confere se o ID continua o mesmo.</p></div>
+<section class="ad" aria-label="Simulação">
+<strong>Item de Teste - Por favor, NÃO OFERTAR</strong>
+<dl><dt>ID do anúncio</dt><dd>MLB0000000001</dd><dt>SKU</dt><dd id="sku">CAMISA-01-ERRADO</dd><dt>Código de barras</dt><dd>0000000000000</dd></dl>
+<label for="novo">SKU correto</label><input id="novo" value="CAMISA-01" maxlength="40" autocomplete="off">
+<div class="row"><button id="go" type="button">Corrigir SKU</button><button id="undo" type="button">Voltar ao original</button></div>
+<p id="msg" role="status"></p>
+<small>Simulação com dados fictícios.</small>
+</section></div></header>
+<footer class="band" style="padding-block:20px"><div class="in">Projeto pessoal, sem vínculo oficial com o Mercado Livre.</div></footer>
+<script>{
+const $=i=>document.getElementById(i),orig=$('sku').textContent;
+$('go').addEventListener('click',()=>{const v=$('novo').value.trim();if(!v){$('msg').textContent='Digite o SKU correto.';return}
+const a=$('sku').textContent;$('sku').textContent=v;$('msg').textContent=a===v?'O SKU já está correto.':`SKU: de ${a} para ${v}. O ID continua MLB0000000001.`});
+$('undo').addEventListener('click',()=>{$('sku').textContent=orig;$('msg').textContent='SKU original de volta.'});
+}</script>
+</body></html>
